@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111e">
+<title>OpenAI Models in Code | Topic 13</title>
+<style>
+:root{--bg:#08111e;--panel:#112035;--line:#2c435d;--ink:#edf5ff;--muted:#9fb2c8;--mint:#70e0cd;--blue:#a8beff;--green:#9fe0b7;--amber:#f0ca85}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#253d5d 0,transparent 34%),radial-gradient(ellipse at 1% 49%,#123c3a 0,transparent 28%),var(--bg);color:var(--ink);font:15px/1.65 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1120px;margin:auto;padding:0 25px}header{position:sticky;top:0;z-index:5;background:#08111eed;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff18}
+nav{height:66px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-size:12px;font-weight:850;letter-spacing:.14em}.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--mint),var(--blue));color:#071521;display:grid;place-items:center;font-weight:900;font-size:17px}.links{display:flex;gap:20px;color:var(--muted);font-size:12px}.btn{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:10px 15px;font-size:12px;font-weight:750}.primary{background:var(--mint);border-color:var(--mint);color:#071722}
+.hero{padding:78px 0 48px;display:grid;grid-template-columns:1.04fr .96fr;gap:46px;align-items:center}.eyebrow{color:var(--mint);font-size:11px;font-weight:850;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(42px,6vw,66px);line-height:1.02;letter-spacing:-.06em;margin:17px 0}.hero p{max-width:640px;color:var(--muted);font-size:16px}.actions{display:flex;gap:11px;flex-wrap:wrap;margin:24px 0}.status{display:inline-flex;align-items:center;gap:8px;border:1px solid #9fe0b744;border-radius:99px;color:var(--green);padding:6px 10px;font-size:11px;font-weight:750}.dot{height:7px;width:7px;border-radius:50%;background:var(--green)}
+.terminal{background:#050b14;border:1px solid #304966;border-radius:16px;overflow:hidden;box-shadow:0 25px 80px #0008}.bar{display:flex;gap:7px;padding:13px 15px;border-bottom:1px solid #ffffff17}.bar i{width:9px;height:9px;border-radius:50%;background:#596a82}.bar span{margin-left:auto;font:11px ui-monospace,monospace;color:#8ca1ba}.term{padding:18px;color:#d5e3f4;font:12px/1.95 ui-monospace,monospace;white-space:pre-wrap}.mint{color:var(--mint)}.green{color:var(--green)}.dim{color:#8197b2}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 58px}.metric,.card,.panel{background:linear-gradient(145deg,#16263b,#101b2b);border:1px solid var(--line);border-radius:15px;padding:18px}.metric strong{display:block;font-size:27px;letter-spacing:-.04em}.metric span{font-size:11px;color:var(--muted)}
+section{padding:26px 0 60px}.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}.head h2{font-size:30px;letter-spacing:-.04em;margin:7px 0 0}.head p{max-width:490px;margin:0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.n{font:11px ui-monospace,monospace;color:var(--mint)}.card h3,.panel h3{font-size:18px;margin:7px 0}.card p,.panel p{margin:0;color:var(--muted);font-size:13px}.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.tag{font-size:10px;color:#cbdcf0;background:#1a2d44;border:1px solid #38516d;border-radius:99px;padding:4px 8px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.step{background:#111f31;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:108px}.step b{display:block;color:var(--mint);font-size:11px;margin-bottom:7px}.step span{font-size:12px;color:var(--muted)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.code{white-space:pre-wrap;overflow:auto;background:#050b14;border:1px solid #30435e;border-radius:12px;padding:15px;font:12px/1.8 ui-monospace,monospace;color:#d4e2f3}.note{border-left:3px solid var(--amber);background:#f0ca850b;color:#decca9;border-radius:0 9px 9px 0;padding:12px 15px;margin-top:14px;font-size:12px}
+footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);font-size:12px}
+@media(max-width:790px){.hero{grid-template-columns:1fr;padding:55px 0 38px}.links{display:none}.metrics{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}
+@media(max-width:520px){.wrap{padding:0 17px}.grid{grid-template-columns:1fr}.head{display:block}.head p{margin-top:10px}.hero h1{font-size:43px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><div class="brand"><div class="logo">OM</div><span>OPENAI MODELS / 13</span></div><div class="links"><a href="#tasks">Tasks</a><a href="#guardrails">Guardrails</a><a href="#run">Run locally</a></div><a class="btn" href="https://github.com/Shan-2hub/OpenAIModels">GitHub ↗</a></nav></div></header>
+<main class="wrap">
+<div class="hero"><div><div class="eyebrow">Topic 13 · Implement OpenAI Models in Code</div><h1>A reliable client.<br>Measured model use.</h1><p>A practical Python implementation covering retry-safe OpenAI calls, parameter experiments, cancellable streaming, token and cost accounting, structured output validation, and task-based model routing.</p><div class="actions"><a class="btn primary" href="#run">Run the assessment</a><a class="btn" href="https://github.com/Shan-2hub/OpenAIModels">Explore source ↗</a></div><span class="status"><span class="dot"></span>Python CLI · offline tests included</span></div>
+<div class="terminal"><div class="bar"><i></i><i></i><i></i><span>TEST EVIDENCE · README</span></div><div class="term"><span class="mint">PS&gt;</span> python -m pytest -q
+
+<span class="green">...............  [100%]</span>
+
+<span class="green">15 passed in 2.00s</span>
+
+<span class="dim"># deterministic tests use fake clients</span>
+<span class="dim"># live API runs require OPENAI_API_KEY</span></div></div></div>
+<div class="metrics"><div class="metric"><strong>5</strong><span>Assessment tasks</span></div><div class="metric"><strong>10</strong><span>Fixed prompts for parameter study</span></div><div class="metric"><strong>40</strong><span>Parameter experiment calls</span></div><div class="metric"><strong>15</strong><span>Offline pytest cases documented</span></div></div>
+<section id="tasks"><div class="head"><div><div class="eyebrow">Core implementation</div><h2>Five tasks, shared model client</h2></div><p>The implementation centralizes credentials, retries, budgets, validation, usage accounting and traces so the task scripts reuse the same execution boundary.</p></div>
+<div class="grid">
+<article class="card"><div class="n">01 / CLIENT WRAPPER</div><h3>Timeouts and bounded retries</h3><p>Creates an OpenAI client with explicit timeout and SDK retries disabled, then applies capped exponential backoff for transient failures, token budgets and a hard API-hop limit.</p><div class="tags"><span class="tag">30-second timeout</span><span class="tag">up to 5 attempts</span><span class="tag">50-hop default cap</span></div></article>
+<article class="card"><div class="n">02 / PARAMETERS</div><h3>Ten-prompt parameter study</h3><p>Measures baseline settings against one-variable changes to temperature, top_p and max_tokens. Captures output length, tokens, latency and estimated cost over 40 calls.</p><div class="tags"><span class="tag">10 prompts</span><span class="tag">4 settings</span><span class="tag">40 calls</span></div></article>
+<article class="card"><div class="n">03 / STREAMING</div><h3>Incremental output and cancellation</h3><p>Yields model text chunks as they arrive, supports cancellation and consumer-initiated close, enforces a stream-step limit, and validates the assembled response.</p><div class="tags"><span class="tag">streaming chunks</span><span class="tag">graceful close</span><span class="tag">200-step default</span></div></article>
+<article class="card"><div class="n">04 / USAGE LEDGER</div><h3>Token and cost accounting</h3><p>Appends prompt tokens, completion tokens, model, estimated USD cost and latency to usage.jsonl. Marks estimates when streaming usage is unavailable.</p><div class="tags"><span class="tag">JSONL ledger</span><span class="tag">token counts</span><span class="tag">cost estimates</span></div></article>
+<article class="card"><div class="n">05 / MODEL POLICY</div><h3>Route based on task difficulty</h3><p>Routes cheap tasks to gpt-4o-mini and hard tasks to gpt-4o, then benchmarks both models on a shared six-task set for pass rate, latency and cost.</p><div class="tags"><span class="tag">mini model</span><span class="tag">frontier model</span><span class="tag">6 benchmarks × 2</span></div></article>
+<article class="card"><div class="n">STRUCTURED OUTPUT</div><h3>Schema validation and quarantine</h3><p>Supports JSON Schema-constrained outputs through complete_json. Invalid, empty or rejected content is quarantined and not returned as a successful completion.</p><div class="tags"><span class="tag">JSON Schema</span><span class="tag">output validator</span><span class="tag">quarantine trace</span></div></article>
+</div></section>
+<section id="guardrails"><div class="head"><div><div class="eyebrow">Reliability and observability</div><h2>Guardrails on every request</h2></div><p>Operational controls are applied inside the shared OpenAIModels client and recorded as prompt-redacted structured traces.</p></div>
+<div class="flow"><div class="step"><b>01 · CONFIGURE</b><span>Read API credentials and model preferences from environment.</span></div><div class="step"><b>02 · BUDGET</b><span>Estimate prompt tokens and reserve completion capacity.</span></div><div class="step"><b>03 · EXECUTE</b><span>Apply timeout, retry policy and API-hop limit.</span></div><div class="step"><b>04 · VALIDATE</b><span>Check text/schema output; quarantine invalid responses.</span></div><div class="step"><b>05 · ACCOUNT</b><span>Write token usage, cost estimates and status traces.</span></div></div>
+<div class="note">Pricing note: the repository contains configurable reference rates for gpt-4o-mini and gpt-4o. They are estimates, not a guarantee of current billing rates. Verify and update the configured rates against the provider's current pricing before using cost figures for purchasing or finance decisions.</div>
+</section>
+<section id="run"><div class="head"><div><div class="eyebrow">Developer setup</div><h2>Run the assessment locally</h2></div><p>This Vercel deployment is a static project overview. The actual Python client and live model tasks execute from the local command line with an API key.</p></div>
+<div class="cols"><div class="panel"><h3>Install and configure</h3><div class="code">git clone https://github.com/Shan-2hub/OpenAIModels.git
+cd OpenAIModels
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+notepad .env</div><p style="margin-top:11px">Set OPENAI_API_KEY in the ignored .env file. Optional model variables are documented in the repository configuration.</p></div><div class="panel"><h3>Run the five tasks</h3><div class="code">python -m pytest -q
+python task1_client.py
+python task2_parameters.py
+python task3_streaming.py
+python task3_streaming.py --cancel-after 3
+python task4_usage.py
+python task5_model_policy.py</div><p style="margin-top:11px">All task scripts make live API calls. Parameter and model benchmarks can use multiple calls and incur API charges.</p></div></div></section>
+<section><div class="head"><div><div class="eyebrow">Repository contents</div><h2>Source and evidence structure</h2></div></div><div class="cols"><div class="panel"><h3>Implementation</h3><p>openai_models.py · task1_client.py · task2_parameters.py · task3_streaming.py · task4_usage.py · task5_model_policy.py · requirements.txt</p></div><div class="panel"><h3>Validation and traces</h3><p>tests/test_openai_models.py · traces/ · .env.example · .gitignore · README.md</p></div></div></section>
+</main>
+<footer><div class="wrap">Topic 13 - Implement OpenAI Models in Code · Static Vercel showcase; Python client and LLM tasks execute locally.<br><a href="https://github.com/Shan-2hub/OpenAIModels">GitHub repository ↗</a></div></footer>
+</body></html>
