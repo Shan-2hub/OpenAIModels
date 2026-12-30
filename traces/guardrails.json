@@ -1,0 +1,7 @@
+[
+  {"evidence":"offline-test-fixture","status":"timeout","task":"task1_client"},
+  {"attempt":1,"delay_seconds":0.8,"evidence":"offline-test-fixture","status":"retry","task":"task1_client"},
+  {"evidence":"offline-test-fixture","limit":50,"status":"step_limit_reached","task":"task4_usage"},
+  {"budget":4,"evidence":"offline-test-fixture","status":"budget_rejected","task":"task4_usage"},
+  {"evidence":"offline-test-fixture","status":"quarantined","task":"task3_streaming"}
+]
